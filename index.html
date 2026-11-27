@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptCraft | AI Prompt Generator</title>
+    <meta name="description" content="Create clear and effective AI prompts for college students.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="header">
+            <a href="#" class="logo">
+                <span class="logo-icon">✦</span>
+                <span>PromptCraft</span>
+            </a>
+
+            <span class="header-tag">STUDENT EDITION</span>
+        </header>
+
+        <!-- Hero section -->
+        <section class="hero">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                AI PROMPT BUILDER
+            </div>
+
+            <h1>Turn your ideas into<br>
+                <span class="gradient-text">powerful AI prompts.</span>
+            </h1>
+
+            <p class="hero-description">
+                Build better prompts for assignments, research, projects
+                and learning. Simple inputs, smarter results.
+            </p>
+        </section>
+
+        <!-- Main layout -->
+        <main class="main-layout">
+
+            <!-- Input section -->
+            <section class="form-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Build your prompt</h2>
+                        <p>Fill in the details to create your prompt.</p>
+                    </div>
+
+                    <span class="step-label">01 / 02</span>
+                </div>
+
+                <form id="promptForm">
+
+                    <!-- Role -->
+                    <div class="form-group">
+                        <label for="role">
+                            <span class="field-number">01</span>
+                            AI Role
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="role"
+                            placeholder="e.g. Act as an expert computer science professor"
+                            required
+                        >
+
+                        <small>Who should the AI act as?</small>
+                    </div>
+
+                    <!-- Task -->
+                    <div class="form-group">
+                        <label for="task">
+                            <span class="field-number">02</span>
+                            Task
+                            <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            id="task"
+                            rows="3"
+                            placeholder="e.g. Explain machine learning algorithms with examples"
+                            required
+                        ></textarea>
+
+                        <small>What do you want the AI to do?</small>
+                    </div>
+
+                    <!-- Context -->
+                    <div class="form-group">
+                        <label for="context">
+                            <span class="field-number">03</span>
+                            Context
+                        </label>
+
+                        <textarea
+                            id="context"
+                            rows="3"
+                            placeholder="e.g. I am a second-year college student preparing for my semester exam..."
+                        ></textarea>
+
+                        <small>Provide background information or details.</small>
+                    </div>
+
+                    <!-- Constraints -->
+                    <div class="form-group">
+                        <label for="constraints">
+                            <span class="field-number">04</span>
+                            Constraints
+                        </label>
+
+                        <textarea
+                            id="constraints"
+                            rows="3"
+                            placeholder="e.g. Use simple language, include examples, keep it under 1000 words..."
+                        ></textarea>
+
+                        <small>Add rules, limitations or specific requirements.</small>
+                    </div>
+
+                    <!-- Output format -->
+                    <div class="form-group">
+                        <label for="outputFormat">
+                            <span class="field-number">05</span>
+                            Output Format
+                        </label>
+
+                        <select id="outputFormat">
+                            <option value="">Select an output format</option>
+                            <option value="Structured bullet points">Bullet Points</option>
+                            <option value="Detailed paragraphs with headings">Detailed Explanation</option>
+                            <option value="A table with clearly labeled columns">Table</option>
+                            <option value="Step-by-step instructions">Step-by-Step Guide</option>
+                            <option value="A numbered list">Numbered List</option>
+                            <option value="An academic essay">Academic Essay</option>
+                            <option value="Markdown format">Markdown</option>
+                            <option value="Code with explanations">Code with Explanation</option>
+                        </select>
+
+                        <small>How should the AI organize its response?</small>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <span>✦</span> Generate Prompt
+                        </button>
+
+                        <button type="button" id="clearBtn" class="btn btn-secondary">
+                            Reset
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Right side -->
+            <aside class="right-panel">
+
+                <!-- Output -->
+                <section class="output-card">
+
+                    <div class="output-heading">
+                        <div>
+                            <div class="output-title">
+                                <span class="output-icon">✧</span>
+                                <h2>Your generated prompt</h2>
+                            </div>
+                            <p>Your prompt will appear here.</p>
+                        </div>
+
+                        <span class="step-label">02 / 02</span>
+                    </div>
+
+                    <div class="output-box" id="outputBox">
+                        <div class="empty-state" id="emptyState">
+                            <div class="empty-icon">✦</div>
+                            <h3>Ready when you are!</h3>
+                            <p>
+                                Fill in the prompt builder and click
+                                <strong>Generate Prompt</strong> to see your result.
+                            </p>
+                        </div>
+
+                        <pre id="generatedPrompt" hidden></pre>
+                    </div>
+
+                    <div class="output-actions">
+                        <button type="button" id="copyBtn" class="btn btn-copy">
+                            <span>▣</span> Copy Prompt
+                        </button>
+                    </div>
+
+                    <p class="copy-message" id="copyMessage" aria-live="polite"></p>
+
+                </section>
+
+                <!-- Sample reference -->
+                <section class="sample-card">
+
+                    <div class="sample-header">
+                        <span class="sample-icon">💡</span>
+                        <h3>Prompt inspiration</h3>
+                    </div>
+
+                    <p class="sample-intro">
+                        Here's an example of a well-structured student prompt.
+                    </p>
+
+                    <div class="sample-content">
+                        <span class="sample-label">SAMPLE PROMPT</span>
+
+                        <p>
+                            Act as an experienced computer science professor.
+                            Explain the concept of Artificial Intelligence
+                            and its real-world applications for a college student.
+                            Include simple definitions, 5 practical examples,
+                            advantages, disadvantages and a short conclusion.
+                            Use easy-to-understand language and organize
+                            the response with headings and bullet points.
+                        </p>
+                    </div>
+
+                    <button type="button" id="sampleBtn" class="btn btn-sample">
+                        ✦ Use this sample
+                    </button>
+
+                </section>
+
+            </aside>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Designed for students who want to learn smarter with AI.</p>
+            <p class="footer-note">Made with <span>♥</span> & JavaScript</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
